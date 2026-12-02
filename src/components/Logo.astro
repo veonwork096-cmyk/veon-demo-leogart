@@ -1,0 +1,15 @@
+---
+// Temporary text wordmark «LeoGart» (decisions.md): the client's lion-wheel logo file is not available yet.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a class:list={["logo", cls]} href="#top" aria-label="ЛеоГарт, автошкола: на початок сторінки">
+  <span class="logo__word" aria-hidden="true">LeoGart</span>
+  <span class="logo__sub" aria-hidden="true">автошкола</span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: baseline; gap: var(--space-2); min-height: 44px; align-items: center; color: var(--color-white); text-decoration: none; }
+  .logo__word { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.03em; line-height: 1; }
+  .logo__sub { font-size: var(--text-small); color: var(--color-muted-dark); line-height: 1; padding-top: var(--space-1); }
+  @media (max-width: 359px) { .logo__sub { display: none; } }
+</style>

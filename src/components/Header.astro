@@ -1,0 +1,167 @@
+---
+// Fixed asphalt header (concept § 5 «Навигация и шапка», R-002).
+// ≥1200: logo, 5 anchors + FutureLink «Блог», number, «Подзвонити». Below: logo, call icon 44×44, menu 44×44.
+import Logo from "./Logo.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone, nav, FUTURE_NOTE } from "../data/school";
+---
+<header class="site-header surface-dark" data-rec="R-002">
+  <div class="container site-header__bar">
+    <Logo />
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>
+        ))}
+        <li><FutureLink note={FUTURE_NOTE} class="site-nav__future" rec="R-012">Блог</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={mainPhone.href}>{mainPhone.display}</a>
+      <CallButton class="site-header__call" />
+      <a class="icon-btn site-header__call-icon" href={mainPhone.href} aria-label="Подзвонити в автошколу">
+        <PhoneIcon size={22} />
+      </a>
+      <button class="icon-btn site-header__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" data-menu-toggle>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu surface-dark" id="mobile-menu" hidden data-menu>
+    <nav class="container mobile-menu__inner" aria-label="Меню">
+      <ul class="mobile-menu__list" role="list">
+        {nav.map((item) => (
+          <li><a class="mobile-menu__link" href={item.href} data-menu-link>{item.label}</a></li>
+        ))}
+        <li><FutureLink note={FUTURE_NOTE} class="mobile-menu__future">Блог</FutureLink></li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <a class="mobile-menu__phone" href={mainPhone.href}>{mainPhone.display}</a>
+        <CallButton full />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    border-bottom: 1px solid var(--color-rule-dark);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: var(--header-h);
+  }
+  .site-nav { display: none; }
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .site-header__phone, .site-header__actions :global(.site-header__call) { display: none; }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-rule-dark); }
+  .icon-btn:active { background: var(--color-rule-dark); transform: scale(0.96); }
+  .site-header__call-icon { background: var(--color-red); }
+  .site-header__call-icon:hover { background: var(--color-red-hover); }
+
+  .burger { display: grid; gap: var(--space-2); width: 22px; }
+  .burger span { display: block; height: 2px; background: currentColor; border-radius: 1px; transition: transform var(--dur-short) var(--ease-out); }
+  [aria-expanded="true"] .burger span:first-child { transform: translateY(5px) rotate(45deg); }
+  [aria-expanded="true"] .burger span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  /* Without scripting the menu cannot open: the button is hidden, anchors live in the footer. */
+  :global(html:not(.js)) .site-header__menu-btn { display: none; }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    overflow-y: auto;
+    border-top: 1px solid var(--color-rule-dark);
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12); min-height: 100%; padding-block: var(--space-8); }
+  .mobile-menu__list { list-style: none; display: grid; gap: var(--space-1); }
+  .mobile-menu__link, .mobile-menu__list :global(.mobile-menu__future) {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .mobile-menu__link:hover { color: var(--color-signal); }
+  .mobile-menu__foot { display: grid; gap: var(--space-4); }
+  .mobile-menu__phone { font-family: var(--font-display); font-size: 32px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .mobile-menu__phone:hover { color: var(--color-signal); }
+
+  @media (min-width: 768px) {
+    .site-header__actions :global(.site-header__call) { display: inline-flex; }
+    .site-header__call-icon { display: none; }
+  }
+
+  @media (min-width: 1200px) {
+    .site-nav { display: block; }
+    .site-nav__list { list-style: none; display: flex; align-items: center; gap: var(--space-6); }
+    .site-nav__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--color-white);
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    .site-nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--space-2);
+      height: 2px;
+      background: var(--color-signal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .site-nav__link:hover { color: var(--color-white); }
+    .site-nav__link:hover::after, .site-nav__link[aria-current="true"]::after { transform: scaleX(1); }
+    .site-nav__list :global(.site-nav__future) { font-size: 16px; }
+    .site-header__phone {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      margin-right: var(--space-2);
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    .site-header__phone:hover { color: var(--color-signal); }
+    .site-header__menu-btn { display: none; }
+    .mobile-menu { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .burger span, .site-nav__link::after { transition: none; }
+    .icon-btn:active { transform: none; }
+  }
+</style>

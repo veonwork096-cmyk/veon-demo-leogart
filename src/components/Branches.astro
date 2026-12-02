@@ -1,0 +1,48 @@
+---
+// Four branches (concept § 8.2 #6, R-007): addresses W-F002, hours W-F011, Truskavetska phone phones[3].
+// «Маршрут» = Google Maps search by address (not the client's short links, W-I009).
+import { branches, schedule } from "../data/school";
+---
+<section id="branches" class="branches section section--wide surface-white" data-rec="R-007,S-R008" aria-labelledby="branches-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" id="branches-title">Чотири філії у Львові</h2>
+      <p class="lede muted">{schedule}</p>
+    </div>
+    <ul class="branches__list" role="list">
+      {branches.map((b) => (
+        <li class="branch">
+          <h3 class="branch__street">{b.street}</h3>
+          <p class="branch__address muted">{b.address}{b.note && <><br />{b.note}</>}</p>
+          <div class="branch__actions">
+            <a class="text-link" href={b.mapQuery} target="_blank" rel="noopener">Маршрут<span class="visually-hidden"> до вул. {b.street} (Google Maps)</span></a>
+            <a class="branch__phone" href={b.phone.href}>
+              <span class="branch__number">{b.phone.display}</span>
+              <span class="branch__note small muted">{b.phoneNote}</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .branches__list { list-style: none; display: grid; border-top: 2px solid var(--color-asphalt); }
+  .branch { display: grid; gap: var(--space-3); padding-block: var(--space-8); border-bottom: 1px solid var(--color-rule); }
+  .branch__street { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; }
+  .branch__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-8); }
+  .branch__phone {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .branch__number { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--dur-short) var(--ease-out); }
+  .branch__phone:hover .branch__number { color: var(--color-red); }
+  @media (min-width: 768px) {
+    .branches__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+    .branch { padding-block: var(--space-12); }
+  }
+</style>

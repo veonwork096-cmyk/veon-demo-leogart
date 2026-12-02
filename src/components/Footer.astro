@@ -1,0 +1,86 @@
+---
+// Asphalt footer (concept § 5 «Футер», W-I008, R-012): anchors, contacts of 4 branches, hours, socials, future pages.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, mainPhone, otherPhones, truskavetskaPhone, email, branches, schedule, socials, FUTURE_NOTE, FUTURE_FULL } from "../data/school";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer surface-dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="small muted">{schedule}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Розділи сторінки">
+      <ul class="site-footer__list" role="list">
+        {nav.map((n) => <li><a class="site-footer__link" href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note={FUTURE_NOTE} rec="R-012">Блог</FutureLink></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <ul class="site-footer__list" role="list">
+        {branches.map((b) => <li class="site-footer__address">{b.address}</li>)}
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <ul class="site-footer__list" role="list">
+        <li><a class="site-footer__link" href={mainPhone.href}>{mainPhone.display}</a></li>
+        {otherPhones.map((p) => <li><a class="site-footer__link" href={p.href}>{p.display}</a></li>)}
+        <li><a class="site-footer__link" href={truskavetskaPhone.href}>{truskavetskaPhone.display}</a><span class="small muted"> (Трускавецька)</span></li>
+        <li><a class="site-footer__link" href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__bottom">
+      <ul class="site-footer__inline" role="list">
+        {socials.map((s) => <li><a class="site-footer__link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+      <ul class="site-footer__inline" role="list">
+        <li><FutureLink note={FUTURE_NOTE}>Публічна оферта</FutureLink></li>
+        <li><FutureLink note={FUTURE_NOTE}>Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={FUTURE_FULL}>Оплатити онлайн</FutureLink></li>
+      </ul>
+      <p class="small muted">© {year} Автошкола ЛеоГарт, Львів</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--space-16) var(--space-8); }
+  .site-footer__grid { display: grid; gap: var(--space-8); }
+  .site-footer__brand { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
+  .site-footer__list { list-style: none; display: grid; }
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .site-footer__link:hover { color: var(--color-signal); text-decoration: underline; text-underline-offset: 0.2em; }
+  .site-footer__address { padding-block: var(--space-2); color: var(--color-muted-dark); }
+  .site-footer__bottom {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-rule-dark);
+  }
+  .site-footer__inline { list-style: none; display: flex; flex-wrap: wrap; column-gap: var(--space-6); }
+  @media (min-width: 768px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+    .site-footer__bottom { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1200px) {
+    .site-footer__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--space-6); }
+    .site-footer__bottom { grid-template-columns: auto auto 1fr; align-items: center; column-gap: var(--space-12); }
+    .site-footer__bottom p { justify-self: end; }
+  }
+  /* Room for the mobile call bar so it never covers the last line (R-002). */
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--space-8) + var(--callbar-h)); }
+  }
+</style>

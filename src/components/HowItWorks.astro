@@ -1,0 +1,111 @@
+---
+// How the course goes (concept § 8.2 #4, R-005). Stages: crawl.json /kategoriya-b/ h3; theory in the course price: W-F005;
+// school car for the exam: products_services[4]; documents: crawl.json pages[0] h4. Schedule page: FutureLink (C-004).
+import FutureLink from "./FutureLink.astro";
+import { FUTURE_NOTE } from "../data/school";
+const stages = ["Теорія ПДР", "Перші навички", "Водіння в місті", "Іспити", "Посвідчення"];
+const included = ["Повний курс — це теорія ПДР і практика водіння: майданчик, місто, іспит", "Навчальне авто школи для іспиту в СЦ МВС"];
+const documents = ["Паспорт і код (ІПН)", "Медична довідка", "Фото"];
+---
+<section id="how-it-works" class="how section section--wide surface-dark" data-rec="R-005" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" id="how-title">Як проходить навчання</h2>
+    </div>
+
+    <div class="road" data-road>
+      <span class="road__line" aria-hidden="true"></span>
+      <ol class="road__stages" role="list">
+        {stages.map((s, i) => (
+          <li class="road__stage" style={`--i:${i}`}>
+            <span class="road__num" aria-hidden="true">{i + 1}</span>
+            <h3 class="road__name">{s}</h3>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="how__details">
+      <div class="how__col">
+        <h3 class="how__title">Що входить у курс</h3>
+        <ul class="how__list" role="list">
+          {included.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <div class="how__col">
+        <h3 class="how__title">Документи для запису</h3>
+        <ul class="how__list" role="list">
+          {documents.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="how__schedule"><FutureLink note={FUTURE_NOTE}>Розклад найближчих груп</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The road: a dashed lane marking that links the five stages (vertical on phones, horizontal from 1024). */
+  .road { position: relative; margin-bottom: var(--space-16); }
+  .road__line {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 23px;
+    width: 0;
+    border-left: 3px dashed var(--color-muted-dark);
+    transition: clip-path 700ms var(--ease-out);
+  }
+  .road__stages { list-style: none; display: grid; gap: var(--space-8); position: relative; }
+  .road__stage { display: flex; align-items: center; gap: var(--space-6); }
+  .road__num {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-asphalt);
+    border: 2px solid var(--color-muted-dark);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+    transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    transition-delay: calc(var(--i) * 120ms + 200ms);
+  }
+  .road__name { font-size: var(--text-h3); line-height: 1.15; letter-spacing: -0.01em; }
+  .road.is-drawn .road__num { color: var(--color-signal); border-color: var(--color-signal); }
+  :global(.js) .road:not(.is-drawn) .road__line { clip-path: inset(0 0 100% 0); }
+  .road.is-drawn .road__line { clip-path: inset(0); }
+
+  .how__details { display: grid; gap: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-rule-dark); }
+  .how__title { font-size: var(--text-h3); line-height: 1.15; margin-bottom: var(--space-4); }
+  .how__list { list-style: none; display: grid; gap: var(--space-2); }
+  .how__list li { display: flex; gap: var(--space-3); align-items: baseline; color: var(--color-white); }
+  .how__list li::before { content: ""; flex-shrink: 0; width: 14px; height: 2px; background: var(--color-signal); transform: translateY(-5px); }
+  .how__schedule { margin-top: var(--space-4); }
+
+  @media (min-width: 1024px) {
+    .road__line {
+      top: 23px;
+      bottom: auto;
+      left: 24px;
+      right: calc((100% - 4 * var(--space-6)) / 5 - 24px);
+      width: auto;
+      height: 0;
+      border-left: 0;
+      border-top: 3px dashed var(--color-muted-dark);
+      transition-duration: 900ms;
+    }
+    :global(.js) .road:not(.is-drawn) .road__line { clip-path: inset(0 100% 0 0); }
+    .road__stages { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+    .road__stage { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+    .how__details { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+    .how__col { grid-column: span 5; }
+    .how__col + .how__col { grid-column: 7 / span 5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .road__line, .road__num { transition: none; }
+    :global(.js) .road:not(.is-drawn) .road__line { clip-path: none; }
+  }
+</style>

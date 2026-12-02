@@ -1,0 +1,38 @@
+---
+// Offers (concept § 8.2 #5, R-004): «Приведи друга» (W-F006) as text, other offers by phone.
+// Slot for a dated offer module (title, terms, end date): filled only after the client confirms it (Black Friday: client_decision).
+import { mainPhone } from "../data/school";
+---
+<section id="offers" class="offers section" data-rec="R-004,S-R006" aria-labelledby="offers-title">
+  <div class="container offers__grid">
+    <h2 class="h2 offers__title" id="offers-title">Приведи друга</h2>
+    <p class="offers__statement">2 години водіння безкоштовно за кожного приведеного друга.</p>
+    <p class="offers__more">
+      Про інші актуальні акції розповімо телефоном
+      <a class="text-link offers__phone" href={mainPhone.href}>{mainPhone.display}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .offers { border-top: 1px solid var(--color-rule); }
+  .offers__grid { display: grid; gap: var(--space-6); }
+  .offers__title { color: var(--color-red); }
+  .offers__statement {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  .offers__more { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); max-width: 60ch; }
+  .offers__phone { white-space: nowrap; }
+  @media (min-width: 1024px) {
+    .offers__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-6); }
+    .offers__title { grid-column: 1 / span 4; }
+    .offers__statement { grid-column: 5 / span 8; }
+    .offers__more { grid-column: 5 / span 8; }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Proof next to the prices (concept § 8.2 #3, R-006). Facts: C-002 (instructors, classrooms), C-003 (accreditation),
+// products_services[4] (school car for the exam), W-F007 (instalments, flexible schedule), W-F008 (ЗСУ), socials youtube.
+// No client photos yet: the instructors' figure carries the block instead of an empty picture slot.
+import { youtube } from "../data/school";
+const facts = [
+  { title: "Державна акредитація", text: "Школа має сертифікати про державну акредитацію." },
+  { title: "Авто школи на іспит", text: "Іспит у сервісному центрі МВС складаєте на навчальному авто." },
+  { title: "Частинами і в зручний час", text: "Оплата частинами, гнучкий графік занять." },
+];
+---
+<section id="trust" class="trust section section--wide surface-white" data-rec="R-006,S-R007" aria-labelledby="trust-title">
+  <div class="container trust__grid">
+    <div class="trust__lead">
+      <h2 class="h2" id="trust-title">Чому ЛеоГарт</h2>
+      <p class="trust__figure" aria-hidden="true"><span class="trust__num">10+</span> <span class="trust__unit">років</span></p>
+      <p class="trust__caption">Понад 10 років стажу мають інструктори-водії, які ведуть лекції та уроки водіння. Заняття проходять у спеціально обладнаних автокласах.</p>
+    </div>
+    <dl class="trust__facts">
+      {facts.map((f) => (
+        <div class="trust__fact">
+          <dt>{f.title}</dt>
+          <dd class="muted">{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="trust__foot">
+      <p>Щомісяця частину зароблених коштів школа перераховує на потреби ЗСУ.</p>
+      <a class="text-link" href={youtube.url} target="_blank" rel="noopener">Відео школи на YouTube</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust__grid { display: grid; gap: var(--space-12); }
+  .trust__lead { display: grid; gap: var(--space-6); align-content: start; }
+  .trust__figure {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+  }
+  .trust__num { font-size: clamp(120px, 22vw, 280px); color: var(--color-red); }
+  .trust__unit { font-size: var(--text-h2); letter-spacing: -0.02em; }
+  .trust__caption { max-width: 40ch; font-size: 20px; line-height: 1.45; }
+  .trust__facts { display: grid; align-content: start; }
+  .trust__fact { display: grid; gap: var(--space-2); padding-block: var(--space-6); border-top: 1px solid var(--color-rule); }
+  .trust__fact:last-child { border-bottom: 1px solid var(--color-rule); }
+  .trust__fact dt { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.15; }
+  .trust__fact dd { max-width: 40ch; }
+  .trust__foot { display: grid; gap: var(--space-2); justify-items: start; }
+  .trust__foot p { max-width: 60ch; }
+
+  @media (min-width: 1024px) {
+    .trust__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-16); }
+    .trust__lead { grid-column: 1 / span 7; }
+    .trust__facts { grid-column: 8 / span 5; padding-top: var(--space-2); }
+    .trust__foot {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-6);
+      align-items: center;
+      padding-top: var(--space-6);
+      border-top: 2px solid var(--color-asphalt);
+    }
+  }
+</style>

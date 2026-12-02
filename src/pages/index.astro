@@ -1,0 +1,59 @@
+---
+// LeoGart demo home page. Structure and order: design/concept.md § 8.2 (veon-concept sections).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Categories from "../components/Categories.astro";
+import Trust from "../components/Trust.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Offers from "../components/Offers.astro";
+import Branches from "../components/Branches.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { branches, mainPhone, truskavetskaPhone, email, socials } from "../data/school";
+
+const title = "Автошкола ЛеоГарт у Львові — права A, B, C, D, 4 філії";
+const description = "Навчання водінню у Львові на категорії A, A1, B, BE, C, C1, CE, C1E, D. 4 філії, оплата частинами, авто школи на іспит у СЦ. Тел. 097 200 05 57.";
+
+// JSON-LD (concept § 8.7): no ratings, no prices until the client confirms them, no link to the current site.
+const hours = { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" };
+const addr = (street: string, postalCode?: string) => ({ "@type": "PostalAddress", streetAddress: street, addressLocality: "Львів", addressCountry: "UA", ...(postalCode ? { postalCode } : {}) });
+const tel = (href: string) => href.replace("tel:", "");
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "DrivingSchool",
+  name: "ЛеоГарт",
+  alternateName: "LeoGart",
+  telephone: tel(mainPhone.href),
+  email,
+  address: addr("вул. Тютюнників, 55", "79000"),
+  areaServed: "Львів",
+  openingHoursSpecification: hours,
+  sameAs: socials.map((s) => s.url),
+  department: branches.slice(1).map((b) => ({
+    "@type": "DrivingSchool",
+    name: `ЛеоГарт, ${b.street}`,
+    address: addr(`вул. ${b.street}`),
+    telephone: tel((b.phone === truskavetskaPhone ? truskavetskaPhone : mainPhone).href),
+    openingHoursSpecification: hours,
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script type="application/ld+json" slot="head" data-rec="SEO-R002" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Categories />
+  <Trust />
+  <HowItWorks />
+  <Offers />
+  <Branches />
+  <Contact />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/site.ts";
+</script>

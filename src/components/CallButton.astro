@@ -1,0 +1,44 @@
+---
+// The one primary action of the page: «Подзвонити» (concept § 8.12, R-013). variant inverse = white on the red band.
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone, type Phone } from "../data/school";
+interface Props { phone?: Phone; variant?: "primary" | "inverse"; full?: boolean; label?: string; class?: string; rec?: string; }
+const { phone = mainPhone, variant = "primary", full = false, label = "Подзвонити", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, { "btn--full": full }, cls]} href={phone.href} data-rec={rec}>
+  <PhoneIcon class="btn__icon" />
+  <span>{label}</span>
+</a>
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-h);
+    padding-inline: var(--space-6);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn--primary { background: var(--color-red); color: var(--color-white); }
+  .btn--primary:hover { background: var(--color-red-hover); }
+  .btn--inverse { background: var(--color-white); color: var(--color-red); }
+  .btn--inverse:hover { background: var(--color-concrete); color: var(--color-red-hover); }
+  .btn:active { transform: scale(0.98); }
+  .btn--full { width: 100%; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .btn__icon { flex-shrink: 0; transition: transform var(--dur-short) var(--ease-out); }
+  @media (hover: hover) {
+    .btn:hover .btn__icon { transform: translateX(2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active { transform: none; }
+    .btn:hover .btn__icon { transform: none; }
+  }
+</style>

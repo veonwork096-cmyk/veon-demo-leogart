@@ -1,0 +1,76 @@
+---
+// Final call (concept § 8.2 #7, R-013, R-008 partly: e-mail). The number set as the headline of the red band.
+// Online form and payment: FutureLink (R-009, R-010). Socials: confirmed in client.json.
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, otherPhones, truskavetskaPhone, email, socials, FUTURE_FULL } from "../data/school";
+---
+<section id="contact" class="contact section section--wide surface-red" data-rec="R-013" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <h2 class="h2" id="contact-title">Записатися на навчання</h2>
+      <a class="contact__number" href={mainPhone.href}>{mainPhone.display}</a>
+      <div class="contact__action">
+        <CallButton variant="inverse" rec="R-013" />
+        <p class="contact__result">Адміністратор підкаже філію, групу і графік.</p>
+      </div>
+    </div>
+    <div class="contact__channels">
+      <div class="contact__group">
+        <h3 class="contact__label">Інші номери</h3>
+        <ul class="contact__list" role="list">
+          {otherPhones.map((p) => <li><a class="contact__link" href={p.href}>{p.display}</a></li>)}
+          <li><a class="contact__link" href={truskavetskaPhone.href}>{truskavetskaPhone.display}</a> <span class="small">{truskavetskaPhone.note}</span></li>
+        </ul>
+      </div>
+      <div class="contact__group">
+        <h3 class="contact__label">Пошта і соцмережі</h3>
+        <ul class="contact__list" role="list">
+          <li><a class="contact__link" href={`mailto:${email}`}>{email}</a></li>
+          {socials.map((s) => <li><a class="contact__link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+      <div class="contact__group contact__future">
+        <FutureLink note={FUTURE_FULL}>Онлайн-заявка</FutureLink>
+        <FutureLink note={FUTURE_FULL}>Оплатити онлайн</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__grid { display: grid; gap: var(--space-12); }
+  .contact__main { display: grid; gap: var(--space-8); justify-items: start; align-content: start; min-width: 0; }
+  .contact__number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 11vw, 124px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-decoration: none;
+    max-width: 100%;
+  }
+  .contact__number:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .contact__action { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+  .contact__result { max-width: 34ch; }
+  .contact__channels { display: grid; gap: var(--space-8); align-content: start; }
+  .contact__label { font-family: var(--font-body); font-weight: 600; font-size: var(--text-body); margin-bottom: var(--space-2); }
+  .contact__list { list-style: none; display: grid; }
+  .contact__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .contact__link:hover { text-decoration-thickness: 2px; }
+  .contact__future { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  @media (min-width: 1024px) {
+    .contact__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+    .contact__main { grid-column: 1 / span 8; }
+    .contact__channels { grid-column: 9 / span 4; }
+  }
+</style>

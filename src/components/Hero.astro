@@ -1,0 +1,166 @@
+---
+// First screen (concept § 5 «Первый экран», R-001): H1 on asphalt, three facts and the call, six category codes full width.
+// The codes are links to the rows of #categories; without JS they are plain anchors.
+import CallButton from "./CallButton.astro";
+import { categories, mainPhone } from "../data/school";
+const h1 = "Автошкола ЛеоГарт у Львові — права категорій від A до D";
+const facts = ["4 філії у Львові", "Оплата частинами", "Авто школи на іспит у СЦ"];
+---
+<section id="hero" data-rec="R-001,SEO-R001" class="hero surface-dark" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__top">
+      <h1 class="hero__title" id="hero-title">{h1}</h1>
+      <div class="hero__aside">
+        <ul class="hero__facts" role="list">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="hero__actions">
+          <CallButton class="hero__call" rec="R-001" />
+          <a class="hero__phone" href={mainPhone.href}>{mainPhone.display}</a>
+          <a class="text-link hero__prices" href="#categories">Ціни на категорії</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="codes" aria-label="Категорії навчання">
+      <ul class="codes__list" role="list">
+        {categories.map((c, i) => (
+          <li class="codes__item" style={`--i:${i}`}>
+            <a class="codes__link" href={`#${c.id}`} data-cat-link={c.id}>
+              <span class="codes__code" aria-hidden="true">{c.parts.map((p) => <span class="codes__part">{p}</span>)}</span>
+              <span class="codes__caption">
+                <span class="visually-hidden">Категорія {c.code}: </span>{c.vehicle.toLowerCase()}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + var(--space-6));
+    padding-bottom: var(--space-6);
+  }
+  .hero__inner { display: grid; gap: var(--space-8); }
+  .hero__top { display: grid; gap: var(--space-6); }
+  .hero__title {
+    font-size: var(--text-h1);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .hero__aside { display: grid; gap: var(--space-6); align-content: end; }
+  .hero__facts { list-style: none; display: grid; gap: var(--space-2); font-size: 17px; line-height: 1.35; }
+  .hero__facts li { display: flex; gap: var(--space-3); align-items: baseline; }
+  .hero__facts li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 14px;
+    height: 2px;
+    background: var(--color-signal);
+    transform: translateY(-4px);
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-6); row-gap: var(--space-2); }
+  .hero__actions :global(.hero__call) { width: 100%; }
+  .hero__phone {
+    display: none;
+    font-family: var(--font-display);
+    font-size: 24px;
+    text-decoration: none;
+    min-height: 44px;
+    align-items: center;
+    white-space: nowrap;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .hero__phone:hover { color: var(--color-signal); }
+
+  /* Codes: 3×2 tiles on phones and tablets, one strip of six from 1024. */
+  .codes { container-type: inline-size; }
+  .codes__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-rule-dark);
+    border-left: 1px solid var(--color-rule-dark);
+  }
+  .codes__item { border-right: 1px solid var(--color-rule-dark); border-bottom: 1px solid var(--color-rule-dark); min-width: 0; }
+  .codes__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 96px;
+    height: 100%;
+    padding: var(--space-3);
+    color: var(--color-white);
+    text-decoration: none;
+    outline-offset: -3px;
+  }
+  .codes__code {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, calc((100cqi / 3 - 24px) / 1.95), 72px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+  .codes__part { display: block; }
+  .codes__caption { display: block; font-size: var(--text-small); line-height: 1.3; color: var(--color-muted-dark); }
+  .codes__link:hover .codes__code, .codes__link:focus-visible .codes__code { color: var(--color-signal); }
+  .codes__link:active .codes__code { transform: translateY(2px); }
+
+  @media (min-width: 768px) {
+    .hero { padding-top: calc(var(--header-h) + var(--space-12)); padding-bottom: var(--space-8); }
+    .hero__actions :global(.hero__call) { width: auto; }
+    .hero__phone { display: inline-flex; }
+    .codes__link { min-height: 132px; padding: var(--space-4); }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: min(100svh, 880px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: calc(var(--header-h) + var(--space-12));
+    }
+    .hero__inner { flex: 1; display: flex; flex-direction: column; gap: var(--space-12); width: min(100% - 2 * var(--gutter), var(--container)); }
+    .hero__top { margin-block: auto; }
+    .hero__top {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-6);
+      align-items: end;
+    }
+    .hero__title { grid-column: 1 / span 8; max-width: 15ch; }
+    .hero__aside { grid-column: 9 / span 4; padding-bottom: var(--space-2); }
+    .hero__actions { flex-direction: column; align-items: flex-start; }
+
+    .codes__list { display: flex; border-left: 0; border-bottom: 1px solid var(--color-rule-dark); }
+    .codes__item { flex: 1 1 auto; border-bottom: 0; }
+    .codes__item:first-child .codes__link { padding-left: 0; }
+    .codes__item:last-child { border-right: 0; }
+    .codes__link { min-height: 0; padding: var(--space-6) var(--space-6) var(--space-4); gap: var(--space-4); }
+    .codes__part { display: inline; }
+    .codes__code {
+      white-space: nowrap;
+      font-size: clamp(56px, calc((100cqi - 11 * var(--space-6)) / 10.4), 136px);
+    }
+    .codes__link:hover .codes__code { transform: translateX(4px); }
+  }
+
+  /* Effect 1 (concept § 8.8): the codes settle one after another; H1 and the call never animate (LCP). */
+  @keyframes code-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  :global(.js) .codes__item { animation: code-in 240ms var(--ease-out) both; }
+  @media (min-width: 1024px) {
+    :global(.js) .codes__item { animation-duration: 400ms; animation-delay: calc(var(--i) * 60ms); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .codes__item { animation: none; }
+    .codes__link:hover .codes__code, .codes__link:active .codes__code { transform: none; }
+  }
+</style>
